@@ -1,0 +1,65 @@
+---
+import { content, paths } from '../i18n/content';
+import type { Lang } from '../data/shop';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang].nav;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const links = [
+  { href: '#services', label: t.services },
+  { href: '#barbers', label: t.barbers },
+  { href: '#work', label: t.work },
+  { href: '#visit', label: t.visit },
+  { href: '#faq', label: t.faq },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap header-row">
+    <a class="brand" href={paths[lang]} aria-label="Filo & Barba, home">
+      <span class="brand-mark" aria-hidden="true">F<span>&amp;</span>B</span>
+      <span class="brand-name">Filo &amp; Barba</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span class="menu-toggle-label" data-label-open={t.menu} data-label-close={t.close}>{t.menu}</span>
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-menu" id="site-menu" aria-label="Main" data-menu>
+      <ul class="nav-links">
+        {links.map((l) => <li><a class="nav-link" href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <div class="nav-actions">
+        <a class="nav-link lang-link" href={paths[other]} hreflang={other} lang={other}>{t.other}</a>
+        <a class="btn btn-primary btn-small" href="#book">{t.book}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Menú móvil: abre y cierra el panel, y lo cierra con Esc o al elegir un enlace.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = toggle?.querySelector<HTMLElement>('.menu-toggle-label');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu || !label) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('menu-open', open);
+    label.textContent = open ? label.dataset.labelClose! : label.dataset.labelOpen!;
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', () => setOpen(false));
+</script>

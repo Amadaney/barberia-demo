@@ -65,5 +65,4 @@ export const gallery = [
   { file: 'photo-f32760214', big: 'photo-f32760214.jpg', w: 1280, h: 853, alt: { en: 'Straight razor, shaving brush and bowl', es: 'Navaja, brocha y tazón de afeitar' } },
   { file: 'photo-f18173385', big: 'photo-f18173385-500.jpg', w: 500, h: 667, alt: { en: 'Red leather barber chair by a window', es: 'Sillón de barbero de cuero rojo junto a una ventana' } },
   { file: 'photo-f39125209', big: 'photo-f39125209-960.jpg', w: 960, h: 722, alt: { en: 'Row of vintage barber chairs in warm light', es: 'Fila de sillones antiguos con luz cálida' } },
-  { file: 'photo-f44357845', big: 'photo-f44357845-960.jpg', w: 960, h: 1433, alt: { en: 'Steel hand clippers on green cloth', es: 'Máquina manual de acero sobre paño verde' } },
 ];

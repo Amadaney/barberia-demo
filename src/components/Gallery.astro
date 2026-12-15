@@ -1,0 +1,76 @@
+---
+// Galería con visor ampliado: un <dialog> nativo (Esc cierra, el foco queda dentro).
+import { content } from '../i18n/content';
+import { gallery, type Lang } from '../data/shop';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang].gallery;
+---
+
+<section id="work" class="section" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="work-title" class="display">{t.title}</h2>
+      <p class="muted">{t.side}</p>
+    </div>
+    <ul class="gallery" role="list" data-gallery>
+      {gallery.map((g, i) => (
+        <li class={`gallery-item g-${i + 1}`}>
+          <button type="button" class="gallery-btn" data-index={i} data-big={`/img/${g.big}`} data-alt={g.alt[lang]} aria-label={`${t.open}: ${g.alt[lang]}`}>
+            <img src={`/img/${g.file}-500.jpg`} width="500" height={Math.round((500 * g.h) / g.w)} alt="" loading="lazy" decoding="async" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog class="lightbox" aria-label={t.title} data-lightbox>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" alt="" data-lightbox-img />
+      <div class="lightbox-bar">
+        <button type="button" class="icon-btn" data-prev aria-label={t.prev}><span aria-hidden="true">←</span></button>
+        <p class="lightbox-count" aria-live="polite" data-count></p>
+        <button type="button" class="icon-btn" data-next-photo aria-label={t.next}><span aria-hidden="true">→</span></button>
+        <button type="button" class="icon-btn lightbox-close" data-close aria-label={t.close}><span aria-hidden="true">✕</span></button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const img = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const items = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery] .gallery-btn')];
+  const ofWord = document.documentElement.lang === 'es' ? 'de' : 'of';
+  let index = 0;
+  let opener: HTMLButtonElement | null = null;
+
+  function show(i: number) {
+    if (!img || !count) return;
+    index = (i + items.length) % items.length;
+    const b = items[index];
+    img.src = b.dataset.big!;
+    img.alt = b.dataset.alt!;
+    count.textContent = `${index + 1} ${ofWord} ${items.length}`;
+  }
+
+  items.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      opener = b;
+      show(i);
+      dialog?.showModal();
+      dialog?.querySelector<HTMLButtonElement>('[data-close]')?.focus();
+    }),
+  );
+  dialog?.querySelector('[data-prev]')?.addEventListener('click', () => show(index - 1));
+  dialog?.querySelector('[data-next-photo]')?.addEventListener('click', () => show(index + 1));
+  dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  // Clic fuera de la foto cierra; flechas del teclado pasan de foto. Esc lo maneja el <dialog>.
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  dialog?.addEventListener('close', () => opener?.focus());
+</script>

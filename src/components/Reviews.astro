@@ -1,0 +1,24 @@
+---
+import { content } from '../i18n/content';
+import type { Lang } from '../data/shop';
+interface Props { lang: Lang }
+const t = content[Astro.props.lang].reviews;
+---
+
+<section id="reviews" class="section section-alt" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="reviews-title" class="display">{t.title}</h2>
+      <p class="badge">{t.badge}</p>
+    </div>
+    <ul class="review-grid" role="list">
+      {t.items.map((r) => (
+        <li class="review">
+          <p class="review-stars" aria-label="5/5">★★★★★</p>
+          <blockquote><p>{r.text}</p></blockquote>
+          <p class="review-by"><strong>{r.name}</strong> <span class="muted">· {r.service}</span></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

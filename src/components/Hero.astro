@@ -1,0 +1,34 @@
+---
+import { content } from '../i18n/content';
+import type { Lang } from '../data/shop';
+interface Props { lang: Lang }
+const t = content[Astro.props.lang].hero;
+---
+
+<section class="hero" aria-labelledby="hero-title" data-enter>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="display">{t.title}</h1>
+      <p class="hero-lead">{t.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#book">{t.primary}</a>
+        <a class="btn btn-secondary" href="#services">{t.secondary}</a>
+      </div>
+      <ul class="hero-facts">
+        {t.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+    <div class="hero-media">
+      <img
+        src="/img/photo-f4639447-960.jpg"
+        srcset="/img/photo-f4639447-500.jpg 500w, /img/photo-f4639447-960.jpg 960w"
+        sizes="(max-width: 899px) 100vw, 45vw"
+        width="960"
+        height="1299"
+        alt={Astro.props.lang === 'en' ? 'Vintage barber chair in black leather on a wooden floor' : 'Sillón de barbero antiguo de cuero negro sobre piso de madera'}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
