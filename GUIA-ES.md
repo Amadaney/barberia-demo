@@ -88,7 +88,7 @@ Es una web **estática** hecha con Astro: al correr `npm run build`, Astro convi
 - `canonical` y `hreflang` para no duplicar contenido.
 - Open Graph (`og:image` = `public/og.jpg`) para que el link se vea bonito al compartirlo por WhatsApp o Facebook.
 - Datos estructurados `HairSalon` (schema.org) en JSON-LD con dirección, horario, precios e idiomas. Google los usa para el panel del negocio.
-- **Antes de publicar** hay que cambiar `site` en `astro.config.mjs` por el dominio real. Ahora apunta a `filo-barba.example`.
+- **Antes de publicar** hay que cambiar `site` en `astro.config.mjs` por el dominio real. Ahora apunta a la demo, `https://filo-barba-demo.netlify.app`.
 
 ## 8. Preguntas que te pueden hacer
 

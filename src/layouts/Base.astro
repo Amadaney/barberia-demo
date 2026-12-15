@@ -16,7 +16,7 @@ const { lang, title, description, noindex = false } = Astro.props;
 const t = content[lang];
 const pageTitle = title ?? t.meta.title;
 const pageDescription = description ?? t.meta.description;
-const site = Astro.site ?? new URL('https://filo-barba.example');
+const site = Astro.site ?? new URL('https://filo-barba-demo.netlify.app');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL('/og.jpg', site).href;
 

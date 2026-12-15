@@ -92,7 +92,7 @@ All photos from [Wikimedia Commons](https://commons.wikimedia.org/), resized or 
 | photo-f185924597 | Alvinategyeka | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Barbershop_Ritual_03_First_Cut.jpg) |
 | photo-f59813725 | A0316 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Curl_Sponged_Hair_Before_%26_After.jpg) |
 | photo-f147729930 | Kwamitsey | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Hair_stylist_repairing_a_hair_clipper.jpg) |
-| photo-f32760214 | Frank Schulenburg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Wacker_Jungmeister_Rasiermesser_mit_Pinsel_und_Schale.jpg) |
+| photo-f4138806 | Lemur12 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Manual_hair_clippers.JPG) |
 | photo-f64118027 | Gkbediako | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:A_Ghanain_Barber_6.jpg) |
 | photo-f6506195 | Tamorlan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:CortadorPelo314.jpg) |
 

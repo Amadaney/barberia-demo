@@ -62,7 +62,7 @@ export const gallery = [
   { file: 'photo-f185924597', big: 'photo-f185924597-500.jpg', w: 500, h: 1085, alt: { en: 'Client under a striped cape during a cut', es: 'Cliente con capa a rayas durante un corte' } },
   { file: 'photo-f64118027', big: 'photo-f64118027-960.jpg', w: 960, h: 722, alt: { en: 'Barber cleaning up the neckline with clippers', es: 'Barbero limpiando la nuca con máquina' } },
   { file: 'photo-f147729930', big: 'photo-f147729930.jpg', w: 1280, h: 853, alt: { en: 'Hands adjusting the blade of a hair clipper', es: 'Manos ajustando la cuchilla de una máquina' } },
-  { file: 'photo-f32760214', big: 'photo-f32760214.jpg', w: 1280, h: 853, alt: { en: 'Straight razor, shaving brush and bowl', es: 'Navaja, brocha y tazón de afeitar' } },
+  { file: 'photo-f4138806', big: 'photo-f4138806-960.jpg', w: 960, h: 711, alt: { en: 'Polished steel hand clippers on white cloth', es: 'Máquina manual de acero pulido sobre tela blanca' } },
   { file: 'photo-f18173385', big: 'photo-f18173385-500.jpg', w: 500, h: 667, alt: { en: 'Red leather barber chair by a window', es: 'Sillón de barbero de cuero rojo junto a una ventana' } },
   { file: 'photo-f39125209', big: 'photo-f39125209-960.jpg', w: 960, h: 722, alt: { en: 'Row of vintage barber chairs in warm light', es: 'Fila de sillones antiguos con luz cálida' } },
 ];
