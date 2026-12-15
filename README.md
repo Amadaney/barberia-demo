@@ -2,11 +2,14 @@
 
 **🔗 Live demo / Demo en vivo: [filo-barba-demo.netlify.app](https://filo-barba-demo.netlify.app)** · Guía en español: [GUIA-ES.md](GUIA-ES.md)
 
+<p align="center">
+  <a href="https://filo-barba-demo.netlify.app"><img src="docs/preview-desktop.png" width="76%" alt="Filo & Barba: desktop view"></a>
+  <a href="https://filo-barba-demo.netlify.app"><img src="docs/preview-mobile.png" width="22%" alt="Filo & Barba: mobile view"></a>
+</p>
+
 A ready-to-sell website template for barbershops, built around a **fictional** shop in Jackson Heights, Queens, NY. Visitors pick a service, a barber and a time in three steps, and the site opens WhatsApp with the booking message already written.
 
 > **Demo project by Linda Liu.** Filo & Barba does not exist. Names, prices, reviews and the phone number (a 555-01xx number reserved for fiction) are made up. The photos are stand-ins from Wikimedia Commons (credits below).
-
-![Desktop hero](docs/screenshots/desktop-hero.jpg)
 
 | Booking, step 3 (desktop) | Photo viewer | Spanish version (mobile) | Booking on mobile |
 |---|---|---|---|
