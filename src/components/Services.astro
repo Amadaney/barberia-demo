@@ -1,0 +1,41 @@
+---
+import { content } from '../i18n/content';
+import { services, type Lang } from '../data/shop';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang].services;
+---
+
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="services-title" class="display">{t.title}</h2>
+      <p class="muted">{t.side}</p>
+    </div>
+    <div class="services-grid">
+      <ul class="price-list" role="list">
+        {services.map((s) => (
+          <li class="price-row">
+            <div class="price-main">
+              <h3 class="price-name">{s.name[lang]}</h3>
+              <p class="muted">{s.note[lang]}</p>
+            </div>
+            <div class="price-side">
+              <span class="price">${s.price}</span>
+              <span class="muted duration">{s.minutes} {t.minutes}</span>
+            </div>
+            <a class="row-link" href={`#book`} data-pick-service={s.id} aria-label={`${t.book}: ${s.name[lang]}`}>{t.book}<span aria-hidden="true"> →</span></a>
+          </li>
+        ))}
+      </ul>
+      <div class="services-photos">
+        <figure class="frame frame-tall">
+          <img src="/img/photo-f44357845-960.jpg" srcset="/img/photo-f44357845-500.jpg 500w, /img/photo-f44357845-960.jpg 960w" sizes="(max-width: 899px) 100vw, 30vw" width="960" height="1433" alt={lang === 'en' ? 'Steel hand clippers on green cloth' : 'Máquina manual de acero sobre paño verde'} loading="lazy" decoding="async" />
+        </figure>
+        <figure class="frame frame-square">
+          <img src="/img/photo-f6506195-960.jpg" srcset="/img/photo-f6506195-500.jpg 500w, /img/photo-f6506195-960.jpg 960w" sizes="(max-width: 899px) 50vw, 18vw" width="960" height="640" alt={lang === 'en' ? 'Old steel hand clippers' : 'Máquina manual antigua de acero'} loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+// Preguntas frecuentes con <details>: abre y cierra sin JavaScript y funciona con teclado.
+import { content } from '../i18n/content';
+import type { Lang } from '../data/shop';
+interface Props { lang: Lang }
+const t = content[Astro.props.lang].faq;
+---
+
+<section id="faq" class="section section-alt" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title" class="display">{t.title}</h2>
+    <div class="faq-list">
+      {t.items.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

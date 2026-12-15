@@ -1,0 +1,28 @@
+---
+// Créditos de las fotos (licencias CC piden nombrar autor, licencia y fuente).
+import Base from '../layouts/Base.astro';
+import credits from '../../public/img/credits.json';
+
+const used = credits.photos;
+---
+
+<Base lang="en" title="Photo credits | Filo & Barba demo" description="Credits and licences for the photographs used in the Filo & Barba demo website." noindex>
+  <main id="main" class="section credits">
+    <div class="wrap">
+      <p><a class="row-link" href="/"><span aria-hidden="true">← </span>Back to Filo &amp; Barba</a></p>
+      <h1 class="display">Photo credits</h1>
+      <p class="muted">Filo &amp; Barba is a fictional business made for a portfolio demo. These photographs come from Wikimedia Commons and stand in for the shop's own pictures. Some were resized or cropped.</p>
+      <ul class="credit-list" role="list">
+        {used.map((p) => (
+          <li>
+            <img src={`/img/${p.files[0]}`} alt="" width="120" height="120" loading="lazy" />
+            <div>
+              <a href={p.page} rel="noopener">{decodeURIComponent(p.page.split('File:')[1] ?? p.alt).replace(/_/g, ' ')}</a>
+              <p class="muted">{p.by.replace(/^Photo by /, '')} · <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</Base>

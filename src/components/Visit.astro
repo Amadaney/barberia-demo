@@ -1,0 +1,39 @@
+---
+import { content } from '../i18n/content';
+import { shop, weekHours, type Lang } from '../data/shop';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang].visit;
+const { lat, lon } = shop.geo;
+const bbox = [lon - 0.008, lat - 0.004, lon + 0.008, lat + 0.004].join(',');
+const mapEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+---
+
+<section id="visit" class="section" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title" class="display">{t.title}</h2>
+    <p class="type-moment"><a href={mapLink} target="_blank" rel="noopener">{shop.street}, {shop.district}</a></p>
+    <div class="visit-grid">
+      <div class="visit-panel">
+        <p class="visit-sub">{t.subway}</p>
+        <h3 class="sub-title-ink">{t.hours}</h3>
+        <dl class="hours">
+          {weekHours.map((h) => (
+            <div class="hours-row">
+              <dt>{h.days[lang]}</dt>
+              <dd>{h.time ?? t.closed}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="visit-contact">
+          {t.whatsapp}: <a href={`https://wa.me/${shop.whatsapp}`} target="_blank" rel="noopener">{shop.phoneDisplay}</a>
+        </p>
+      </div>
+      <div class="map-frame">
+        <iframe title={t.mapTitle} src={mapEmbed} loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <a class="map-link" href={mapLink} target="_blank" rel="noopener">{t.mapLink}<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>

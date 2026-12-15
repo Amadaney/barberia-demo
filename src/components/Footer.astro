@@ -1,0 +1,35 @@
+---
+import { content, paths } from '../i18n/content';
+import { shop, weekHours, type Lang } from '../data/shop';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-name">Filo &amp; Barba</p>
+        <p>{shop.street}, {shop.district}<br />{shop.city}, {shop.region}</p>
+      </div>
+      <div>
+        <ul class="footer-hours" role="list">
+          {weekHours.map((h) => <li><span>{h.days[lang]}</span> <span>{h.time ?? t.visit.closed}</span></li>)}
+        </ul>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links" role="list">
+          <li><a href="#services">{t.nav.services}</a></li>
+          <li><a href="#barbers">{t.nav.barbers}</a></li>
+          <li><a href="#book">{t.nav.book}</a></li>
+          <li><a href={paths[lang === 'en' ? 'es' : 'en']} hreflang={lang === 'en' ? 'es' : 'en'}>{t.nav.other}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-legal">
+      <strong>Demo project by Linda Liu.</strong> {t.footer.demo.replace(/^[^.]+\.\s*/, '')}
+      {t.footer.photos} <a href="/credits/">{t.footer.credits}</a>.
+    </p>
+  </div>
+</footer>

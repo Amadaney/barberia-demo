@@ -1,0 +1,123 @@
+---
+// Reserva en 3 pasos: servicio → barbero → día y hora.
+// El HTML se arma aquí; la lógica vive en src/scripts/booking.ts.
+import { content, locales } from '../i18n/content';
+import { services, barbers, shop, type Lang } from '../data/shop';
+import availability from '../data/availability.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang].booking;
+
+// Datos que necesita el script del navegador, en un solo JSON.
+const bookingData = {
+  lang,
+  locale: locales[lang],
+  whatsapp: shop.whatsapp,
+  t,
+  days: content[lang].days,
+  services: services.map((s) => ({ id: s.id, price: s.price, minutes: s.minutes, name: s.name[lang] })),
+  barbers: barbers.map((b) => ({ id: b.id, name: b.name })),
+  availability,
+};
+---
+
+<section id="book" class="section section-dark" aria-labelledby="book-title">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="book-title" class="display">{t.title}</h2>
+      <p>{t.side}</p>
+    </div>
+
+    <form class="booking" data-booking novalidate>
+      <ol class="steps" aria-label={t.title}>
+        {t.steps.map((s, i) => (
+          <li class="step-pill" data-step-pill={i + 1} aria-current={i === 0 ? 'step' : undefined}>
+            <span class="step-num">{i + 1}</span> {s}
+          </li>
+        ))}
+      </ol>
+
+      <div class="booking-body">
+        <!-- Paso 1: servicio -->
+        <fieldset class="step" data-step="1">
+          <legend class="step-title" tabindex="-1">{t.chooseService}</legend>
+          <div class="choice-grid">
+            {services.map((s) => (
+              <label class="choice">
+                <input type="radio" name="service" value={s.id} />
+                <span class="choice-body">
+                  <span class="choice-name">{s.name[lang]}</span>
+                  <span class="choice-meta">${s.price} · {s.minutes} min</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p class="field-error" id="err-service" data-error="service" hidden>{t.serviceError}</p>
+        </fieldset>
+
+        <!-- Paso 2: barbero -->
+        <fieldset class="step" data-step="2" hidden>
+          <legend class="step-title" tabindex="-1">{t.chooseBarber}</legend>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="barber" value="any" />
+              <span class="choice-body">
+                <span class="choice-name">{t.anyBarber}</span>
+                <span class="choice-meta">{t.anyBarberNote}</span>
+              </span>
+            </label>
+            {barbers.map((b) => (
+              <label class="choice">
+                <input type="radio" name="barber" value={b.id} />
+                <span class="choice-body">
+                  <span class="choice-name">{b.name}</span>
+                  <span class="choice-meta">{b.specialty[lang]}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p class="field-error" id="err-barber" data-error="barber" hidden>{t.barberError}</p>
+        </fieldset>
+
+        <!-- Paso 3: día, hora y nombre -->
+        <fieldset class="step" data-step="3" hidden>
+          <legend class="step-title" tabindex="-1">{t.chooseDay}</legend>
+          <div class="day-row" data-days role="group" aria-label={t.chooseDay}></div>
+          <p class="sub-title" id="time-label">{t.chooseTime}</p>
+          <div class="time-grid" data-times role="group" aria-labelledby="time-label"></div>
+          <p class="muted-dark" data-no-times hidden>{t.noTimes}</p>
+          <p class="field-error" id="err-time" data-error="time" hidden>{t.timeError}</p>
+
+          <div class="field">
+            <label for="booking-name">{t.name}</label>
+            <input id="booking-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="err-name" />
+            <p class="field-error" id="err-name" data-error="name" hidden>{t.nameError}</p>
+          </div>
+
+          <div class="summary" data-summary hidden aria-live="polite">
+            <p class="sub-title">{t.summary}</p>
+            <p data-summary-text></p>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="booking-nav">
+        <button type="button" class="btn btn-ghost" data-back hidden>{t.back}</button>
+        <p class="step-count" data-step-count aria-live="polite">{t.stepOf.replace('{n}', '1')}</p>
+        <button type="button" class="btn btn-primary" data-next>{t.next}</button>
+        <button type="submit" class="btn btn-primary" data-send hidden>{t.send}</button>
+      </div>
+      <p class="booking-note">{t.note}</p>
+    </form>
+
+    <noscript>
+      <p><a class="btn btn-primary" href={`https://wa.me/${shop.whatsapp}`}>{t.noscript}</a></p>
+    </noscript>
+  </div>
+  <script type="application/json" id="booking-data" set:html={JSON.stringify(bookingData)} />
+</section>
+
+<script>
+  import { initBooking } from '../scripts/booking';
+  initBooking();
+</script>
