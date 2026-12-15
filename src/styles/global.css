@@ -10,7 +10,7 @@
   --bg: #f1ede6;        /* hueso: toalla limpia, papel */
   --surface: #e6e0d5;   /* un paso más oscuro, para secciones alternas */
   --ink: #151412;       /* negro carbón: cuero del sillón */
-  --muted: #59544b;     /* texto secundario (7:1 sobre --bg) */
+  --muted: #46423b;     /* texto secundario (más de 7:1 sobre --bg y --surface) */
   --accent: #8f1d14;    /* rojo de poste de barbería, oscurecido para contraste */
   --accent-hover: #74170f;
   --brass: #c9a24a;     /* latón de las tijeras, solo sobre fondo oscuro */
@@ -30,6 +30,8 @@
 /* 2. Base */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Al tabular, lo enfocado no queda tapado por el header fijo ni por el botón de WhatsApp */
+a, button, input, summary { scroll-margin-top: calc(var(--header-h) + 24px); scroll-margin-bottom: 96px; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -167,14 +169,14 @@ h2.display { font-size: clamp(40px, 5vw, 72px); }
 }
 
 /* Hero */
-.hero { padding-block: clamp(32px, 5vw, 56px) clamp(56px, 7vw, 88px); }
+.hero { display: flex; align-items: center; min-height: calc(100svh - var(--header-h)); padding-block: clamp(24px, 4vw, 48px); }
 .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); align-items: stretch; }
 .hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 28px; padding-block: 24px; }
 .hero-lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; max-width: 40ch; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 0; list-style: none; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500; }
 .hero-facts li:not(:last-child)::after { content: '/'; margin: 0 14px; color: var(--accent); }
-.hero-media { position: relative; min-height: min(78svh, 720px); overflow: hidden; background: var(--surface); }
+.hero-media { position: relative; min-height: min(calc(100svh - var(--header-h) - 96px), 760px); overflow: hidden; background: var(--surface); }
 .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 
 /* Servicios */
@@ -212,7 +214,7 @@ h2.display { font-size: clamp(40px, 5vw, 72px); }
 }
 .barber-num { font-size: 14px; font-weight: 600; color: var(--brass); letter-spacing: 0.08em; align-self: flex-start; }
 .barber-initials { font-size: clamp(72px, 7vw, 112px); font-weight: 800; font-variation-settings: 'wdth' 62; line-height: 0.8; }
-.barber-name { font-size: 26px; font-weight: 800; font-variation-settings: 'wdth' 72; text-transform: uppercase; line-height: 1.1; }
+.barber-name { font-size: 20px; font-weight: 800; font-variation-settings: 'wdth' 72; text-transform: uppercase; line-height: 1.1; }
 .barber-spec { font-weight: 600; color: var(--accent); }
 .barber-card > .muted { font-size: 16px; }
 .barber-facts { display: flex; gap: 32px; padding-top: 14px; margin-top: auto; border-top: 1px solid var(--line); }
@@ -234,7 +236,6 @@ h2.display { font-size: clamp(40px, 5vw, 72px); }
 .step-pill.is-done .step-num { background: var(--bg); color: var(--ink); }
 .step { border: 0; padding: 0; margin: 0; min-width: 0; }
 .step-title { padding: 0; margin-bottom: 20px; font-size: 24px; font-weight: 700; }
-.step-title:focus { outline: none; }
 .step-title:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
 .sub-title { margin: 28px 0 12px; font-weight: 600; font-size: 16px; color: rgb(241 237 230 / 0.82); }
 .muted-dark { color: rgb(241 237 230 / 0.78); }
@@ -392,7 +393,7 @@ h2.display { font-size: clamp(40px, 5vw, 72px); }
   .g-1 { grid-column: 1 / -1; }
   .g-2 { grid-row: span 1; }
   .g-7 { grid-column: 1 / -1; }
-  .booking { padding: 20px 16px; border-left: 0; border-right: 0; margin-inline: calc(-1 * var(--gutter) + 0px); }
+  .booking { padding: 20px 16px; }
   .booking-nav { flex-wrap: wrap; }
   .booking-nav .step-count { flex: 1 1 100%; order: -1; }
   .booking-nav .btn { flex: 1 1 0; }
